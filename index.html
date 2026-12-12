@@ -584,11 +584,11 @@
             </div>
 
             <!-- CART FOOTER & CHECKOUT -->
-            <div class="p-4 bg-brand-dark border-t border-brand-border space-y-4">
+            <div class="max-h-[80vh] overflow-y-auto p-4 bg-brand-dark border-t border-brand-border space-y-4">
                 <!-- Delivery options -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <input type="text" id="cartCustomerName" maxlength="120" autocomplete="name" placeholder="Seu nome" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white focus:outline-none focus:border-brand-gold">
-                    <input type="tel" id="cartCustomerPhone" maxlength="30" autocomplete="tel" placeholder="Telefone / WhatsApp" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white focus:outline-none focus:border-brand-gold">
+                    <input type="tel" id="cartCustomerPhone" maxlength="20" inputmode="tel" autocomplete="tel" oninput="formatCustomerPhone(this)" placeholder="(77) 99174-5363" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white focus:outline-none focus:border-brand-gold">
                 </div>
                 <div class="space-y-2 text-xs">
                     <label class="block text-gray-400 font-medium">Tipo de Pedido:</label>
@@ -602,9 +602,27 @@
                     </div>
                 </div>
 
-                <div id="addressFieldGroup" class="space-y-2 text-xs">
-                    <input type="text" id="cartAddress" maxlength="300" placeholder="Bairro e Rua com número (ex: Clodoaldo Costa, Rua 2, #100)" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
-                    <input type="text" id="cartComplement" maxlength="300" placeholder="Ponto de referência / Complemento" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
+                <div id="addressFieldGroup" class="grid grid-cols-2 gap-2 text-xs">
+                    <label class="space-y-1">
+                        <span class="block text-gray-400">Rua *</span>
+                        <input type="text" id="cartStreet" maxlength="150" autocomplete="address-line1" placeholder="Nome da rua" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
+                    </label>
+                    <label class="space-y-1">
+                        <span class="block text-gray-400">Número *</span>
+                        <input type="text" id="cartStreetNumber" maxlength="20" inputmode="numeric" placeholder="Número" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
+                    </label>
+                    <label class="space-y-1">
+                        <span class="block text-gray-400">Complemento</span>
+                        <input type="text" id="cartComplement" maxlength="150" autocomplete="address-line2" placeholder="Apartamento, sala..." class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
+                    </label>
+                    <label class="space-y-1">
+                        <span class="block text-gray-400">Bairro *</span>
+                        <input type="text" id="cartNeighborhood" maxlength="120" autocomplete="address-level3" placeholder="Bairro" class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
+                    </label>
+                    <label class="col-span-2 space-y-1">
+                        <span class="block text-gray-400">Ponto de Referência</span>
+                        <input type="text" id="cartReference" maxlength="150" placeholder="Próximo a..." class="w-full bg-brand-card border border-brand-border rounded-lg p-2.5 text-white text-xs focus:outline-none focus:border-brand-gold">
+                    </label>
                 </div>
 
                 <div class="space-y-2 text-xs">
@@ -619,23 +637,23 @@
                 <!-- TOTAL CALCULATION -->
                 <div class="border-t border-brand-border/60 pt-3 space-y-1">
                     <div class="flex justify-between text-xs text-gray-400">
-                        <span>Subtotal itens:</span>
+                        <span>Itens:</span>
                         <span id="cartSubtotal">R$ 0,00</span>
                     </div>
                     <div class="flex justify-between text-xs text-gray-400">
-                        <span>Taxa de Entrega (estimada):</span>
-                        <span id="cartDeliveryFee">R$ 5,00</span>
+                        <span>Taxa de Entrega:</span>
+                        <span id="cartDeliveryFee">Informada no WhatsApp</span>
                     </div>
                     <div class="flex justify-between text-base font-bold text-white pt-1">
-                        <span>Total Final:</span>
+                        <span>Subtotal (sem entrega):</span>
                         <span id="cartTotal" class="text-brand-gold">R$ 0,00</span>
                     </div>
                 </div>
 
                 <div id="onlineOrderStatus" role="status" aria-live="polite" class="hidden rounded-xl border border-brand-border bg-brand-dark p-3 text-xs text-gray-200"></div>
                 <button id="submitOnlineOrderButton" onclick="finishOnlineOrder()" class="w-full bg-brand-red hover:brightness-110 text-white font-extrabold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-red/20">
-                    <i class="fa-solid fa-paper-plane text-lg"></i>
-                    <span>Enviar pedido para a pizzaria</span>
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Continuar pelo WhatsApp</span>
                 </button>
             </div>
         </div>
@@ -717,8 +735,7 @@
             { id: 207, name: "Jarra Suco de Laranja", category: "bebida", desc: "Laranja natural espremida na hora (750ml)", fixedPrice: 17.00, img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=500&auto=format&fit=crop" }
         ];
 
-        const ORDER_BRIDGE_URL = 'https://ciousuoedyezkltyfvqb.supabase.co/functions/v1/order-bridge';
-        const ORDER_BRIDGE_API_KEY = 'sb_publishable_hts4YS3W97DfKWQQSq3XAw_zdgtNteA';
+        const WHATSAPP_ORDER_NUMBER = '5577991745363';
 
         // STATE APP VARIABLES
         let currentTab = 'home';
@@ -728,62 +745,13 @@
         let deliveryType = 'delivery'; // 'delivery', 'pickup'
         let isPromoDayActive = false;
         let pizzaFlavorSelection = null;
-        let pendingOnlineSubmission = null;
-        let onlineOrderTracking = null;
-        let onlineOrderTrackingTimer = null;
-
         // ON INITIALIZATION
         window.addEventListener('DOMContentLoaded', () => {
             checkDayAndPromo();
             renderPopularFlavors();
             renderMenu();
             initChatbotGreeting();
-            restoreOnlineOrderSession();
         });
-
-        function roundOnlineMoney(value) {
-            return Math.round((value + Number.EPSILON) * 100) / 100;
-        }
-
-        function buildOnlineOrderPayload(form, items) {
-            const orderItems = items.map(item => ({
-                name: String(item.name),
-                size: String(item.size || 'Padrão'),
-                qty: Number(item.qty),
-                price: roundOnlineMoney(Number(item.price)),
-                flavors: Array.isArray(item.flavors) ? [...item.flavors] : []
-            }));
-            const subtotal = roundOnlineMoney(orderItems.reduce((sum, item) => sum + item.price * item.qty, 0));
-            const deliveryFee = form.deliveryType === 'delivery' ? roundOnlineMoney(form.deliveryFee) : 0;
-
-            return {
-                customer: { name: form.customerName.trim(), phone: form.customerPhone.trim() },
-                items: orderItems,
-                deliveryType: form.deliveryType,
-                address: form.deliveryType === 'delivery' ? form.address.trim() : '',
-                complement: form.complement.trim(),
-                subtotal,
-                deliveryFee,
-                total: roundOnlineMoney(subtotal + deliveryFee),
-                payment: form.payment
-            };
-        }
-
-        function createOnlineOrderIdentity() {
-            const uuidBytes = new Uint8Array(16);
-            const tokenBytes = new Uint8Array(32);
-            window.crypto.getRandomValues(uuidBytes);
-            window.crypto.getRandomValues(tokenBytes);
-            uuidBytes[6] = (uuidBytes[6] & 0x0f) | 0x40;
-            uuidBytes[8] = (uuidBytes[8] & 0x3f) | 0x80;
-            const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-            const uuidHex = hex(uuidBytes);
-
-            return {
-                requestId: `${uuidHex.slice(0, 8)}-${uuidHex.slice(8, 12)}-${uuidHex.slice(12, 16)}-${uuidHex.slice(16, 20)}-${uuidHex.slice(20)}`,
-                trackingToken: hex(tokenBytes)
-            };
-        }
 
         function setOnlineOrderStatus(message, tone = 'info') {
             const status = document.getElementById('onlineOrderStatus');
@@ -796,189 +764,104 @@
             status.className = `rounded-xl border p-3 text-xs ${colors[tone] || colors.info}`;
         }
 
-        async function sendOnlineOrderRequest() {
-            const response = await fetch(ORDER_BRIDGE_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'apikey': ORDER_BRIDGE_API_KEY },
-                body: JSON.stringify({
-                    action: 'submit_order',
-                    requestId: pendingOnlineSubmission.requestId,
-                    trackingToken: pendingOnlineSubmission.trackingToken,
-                    payload: pendingOnlineSubmission.payload
-                }),
-                credentials: 'omit',
-                cache: 'no-store'
+        function formatCustomerPhone(input) {
+            let digits = input.value.replace(/\D/g, '');
+            let countryCode = '';
+            if (digits.startsWith('55') && (digits.length === 12 || digits.length === 13)) {
+                countryCode = '+55 ';
+                digits = digits.slice(2);
+            }
+            digits = digits.slice(0, 11);
+
+            if (!digits) {
+                input.value = '';
+                return;
+            }
+            if (digits.length <= 2) {
+                input.value = `${countryCode}(${digits}${digits.length === 2 ? ')' : ''}`;
+                return;
+            }
+
+            const areaCode = digits.slice(0, 2);
+            const subscriber = digits.slice(2);
+            const prefixLength = digits.length > 10 ? 5 : 4;
+            const formattedSubscriber = subscriber.length > prefixLength
+                ? `${subscriber.slice(0, prefixLength)}-${subscriber.slice(prefixLength)}`
+                : subscriber;
+            input.value = `${countryCode}(${areaCode}) ${formattedSubscriber}`;
+        }
+
+        function finishOnlineOrder() {
+            if (cart.length === 0) {
+                alert("Seu carrinho está vazio! Adicione itens do cardápio.");
+                return;
+            }
+
+            const customerName = document.getElementById('cartCustomerName').value.trim();
+            const phoneInput = document.getElementById('cartCustomerPhone');
+            formatCustomerPhone(phoneInput);
+            const phoneDigits = phoneInput.value.replace(/\D/g, '');
+            const localPhoneDigits = phoneDigits.startsWith('55') && (phoneDigits.length === 12 || phoneDigits.length === 13)
+                ? phoneDigits.slice(2)
+                : phoneDigits;
+            const customerPhone = phoneInput.value.trim();
+            const street = document.getElementById('cartStreet').value.trim();
+            const streetNumber = document.getElementById('cartStreetNumber').value.trim();
+            const complement = document.getElementById('cartComplement').value.trim();
+            const neighborhood = document.getElementById('cartNeighborhood').value.trim();
+            const reference = document.getElementById('cartReference').value.trim();
+            const payment = document.getElementById('cartPayment').value;
+
+            if (!customerName || !customerPhone) {
+                alert("Por favor, informe seu nome e telefone para enviar o pedido.");
+                return;
+            }
+            if (!/^\d{10,11}$/.test(localPhoneDigits)) {
+                alert("Informe um telefone válido com DDD (10 ou 11 dígitos).");
+                return;
+            }
+            if (deliveryType === 'delivery' && (!street || !streetNumber || !neighborhood)) {
+                alert("Por favor, preencha a rua, o número e o bairro do endereço de entrega.");
+                return;
+            }
+            if (cart.length > 30 || cart.some(item => !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 50)) {
+                alert("O pedido pode ter até 30 itens diferentes e no máximo 50 unidades de cada item.");
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const orderLines = cart.map(item => {
+                const flavors = item.flavors?.length ? `\n  Sabores: ${item.flavors.join(' + ')}` : '';
+                return `- ${item.qty}x ${item.name} (${item.size}) — R$ ${(item.price * item.qty).toFixed(2)}${flavors}`;
             });
-            let result;
-            try {
-                result = await response.json();
-            } catch {
-                throw new Error('Resposta inválida do servidor. Tente novamente.');
+            const message = [
+                'Olá! Gostaria de fazer um pedido pelo cardápio.',
+                `Nome: ${customerName}`,
+                `Telefone: ${customerPhone}`,
+                `Tipo: ${deliveryType === 'delivery' ? 'Entrega' : 'Retirada no balcão'}`,
+                ...(deliveryType === 'delivery' ? [
+                    `Rua: ${street}`,
+                    `Número: ${streetNumber}`,
+                    ...(complement ? [`Complemento: ${complement}`] : []),
+                    `Bairro: ${neighborhood}`,
+                    ...(reference ? [`Ponto de Referência: ${reference}`] : [])
+                ] : []),
+                '',
+                'Itens:',
+                ...orderLines,
+                '',
+                `Subtotal dos itens: R$ ${subtotal.toFixed(2)}`,
+                `Pagamento: ${payment}`
+            ].join('\n');
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${encodeURIComponent(message)}`;
+            const whatsappWindow = window.open(whatsappUrl, '_blank');
+            if (!whatsappWindow) {
+                setOnlineOrderStatus('O navegador bloqueou a abertura do WhatsApp. Permita pop-ups para este site e tente novamente.', 'error');
+                return;
             }
-            if (!response.ok) throw new Error(result.error || `Falha no servidor (${response.status}).`);
-            if (!result.order?.id) throw new Error('O servidor não confirmou o recebimento do pedido.');
-            return result.order;
-        }
-
-        function saveOnlineOrderTracking(orderId, trackingToken) {
-            onlineOrderTracking = { orderId, trackingToken };
-            try {
-                sessionStorage.setItem('gabryelle-online-order-tracking', JSON.stringify(onlineOrderTracking));
-            } catch (error) {
-                console.error('Não foi possível salvar o acompanhamento do pedido nesta sessão:', error);
-            }
-            startOnlineOrderTracking();
-        }
-
-        function restoreOnlineOrderSession() {
-            try {
-                const pending = sessionStorage.getItem('gabryelle-online-order-pending');
-                if (pending) {
-                    const submission = JSON.parse(pending);
-                    if (!/^[0-9a-f-]{36}$/i.test(submission.requestId || '')
-                        || !/^[0-9a-f]{64}$/i.test(submission.trackingToken || '')
-                        || !submission.payload || typeof submission.payload !== 'object') {
-                        throw new Error('Dados de envio pendente inválidos.');
-                    }
-                    pendingOnlineSubmission = submission;
-                    document.querySelector('#submitOnlineOrderButton span').textContent = 'Tentar envio novamente';
-                    setOnlineOrderStatus('Há um envio sem confirmação nesta sessão. Toque para repetir com segurança, sem duplicar o pedido.', 'error');
-                    return;
-                }
-                const saved = sessionStorage.getItem('gabryelle-online-order-tracking');
-                if (saved) {
-                    const tracking = JSON.parse(saved);
-                    if (typeof tracking.orderId !== 'string' || !/^[0-9a-f]{64}$/i.test(tracking.trackingToken || '')) {
-                        throw new Error('Dados de acompanhamento inválidos.');
-                    }
-                    onlineOrderTracking = tracking;
-                    startOnlineOrderTracking();
-                }
-            } catch (error) {
-                console.error('Não foi possível restaurar o pedido desta sessão:', error);
-            }
-        }
-
-        function startOnlineOrderTracking() {
-            if (onlineOrderTrackingTimer) clearTimeout(onlineOrderTrackingTimer);
-            document.getElementById('onlineOrderStatus').classList.remove('hidden');
-            pollOnlineOrderStatus();
-        }
-
-        async function pollOnlineOrderStatus() {
-            if (!onlineOrderTracking) return;
-            try {
-                const response = await fetch(ORDER_BRIDGE_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'apikey': ORDER_BRIDGE_API_KEY },
-                    body: JSON.stringify({ action: 'order_status', ...onlineOrderTracking }),
-                    credentials: 'omit',
-                    cache: 'no-store'
-                });
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || `Falha no servidor (${response.status}).`);
-                if (result.order.status === 'accepted') {
-                    setOnlineOrderStatus('Pedido aceito pela pizzaria e enviado para preparo.', 'success');
-                    return;
-                }
-                if (result.order.status === 'rejected') {
-                    setOnlineOrderStatus(
-                        result.order.rejection_reason
-                            ? `A pizzaria não pôde aceitar o pedido: ${result.order.rejection_reason}`
-                            : 'A pizzaria não pôde aceitar o pedido. Entre em contato para mais informações.',
-                        'error'
-                    );
-                    return;
-                }
-                setOnlineOrderStatus('Pedido recebido. Aguardando confirmação da pizzaria.');
-            } catch (error) {
-                console.error('Falha ao consultar o status do pedido online:', error);
-                setOnlineOrderStatus('Pedido enviado. Não foi possível atualizar o acompanhamento agora; a pizzaria recebeu o pedido.');
-            }
-            onlineOrderTrackingTimer = setTimeout(pollOnlineOrderStatus, 8000);
-        }
-
-        async function finishOnlineOrder() {
-            const button = document.getElementById('submitOnlineOrderButton');
-            const buttonLabel = button.querySelector('span');
-            if (button.disabled) return;
-
-            if (!pendingOnlineSubmission) {
-                if (cart.length === 0) {
-                    alert("Seu carrinho está vazio! Adicione itens do cardápio.");
-                    return;
-                }
-
-                const customerName = document.getElementById('cartCustomerName').value.trim();
-                const customerPhone = document.getElementById('cartCustomerPhone').value.trim();
-                const address = document.getElementById('cartAddress').value;
-                const complement = document.getElementById('cartComplement').value;
-                const payment = document.getElementById('cartPayment').value;
-
-                if (!customerName || !customerPhone) {
-                    alert("Por favor, informe seu nome e telefone para enviar o pedido.");
-                    return;
-                }
-                if (!/^[+()\d\s.-]{8,30}$/.test(customerPhone)) {
-                    alert("Informe um telefone válido com DDD.");
-                    return;
-                }
-                if (deliveryType === 'delivery' && !address.trim()) {
-                    alert("Por favor, preencha o endereço de entrega.");
-                    return;
-                }
-                if (cart.length > 30 || cart.some(item => !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 50)) {
-                    alert("O pedido pode ter até 30 itens diferentes e no máximo 50 unidades de cada item.");
-                    return;
-                }
-
-                const form = {
-                    customerName,
-                    customerPhone,
-                    deliveryType,
-                    address,
-                    complement,
-                    deliveryFee: 5,
-                    payment
-                };
-                pendingOnlineSubmission = {
-                    ...createOnlineOrderIdentity(),
-                    payload: buildOnlineOrderPayload(form, cart)
-                };
-                try {
-                    sessionStorage.setItem('gabryelle-online-order-pending', JSON.stringify(pendingOnlineSubmission));
-                } catch (error) {
-                    pendingOnlineSubmission = null;
-                    console.error('Não foi possível proteger o envio contra duplicidade nesta sessão:', error);
-                    setOnlineOrderStatus('Não foi possível iniciar um envio seguro neste navegador. Permita o armazenamento da sessão e tente novamente.', 'error');
-                    return;
-                }
-            }
-
-            button.disabled = true;
-            buttonLabel.textContent = 'Enviando pedido...';
-            setOnlineOrderStatus('Enviando seu pedido com segurança para a pizzaria.');
-            try {
-                const order = await sendOnlineOrderRequest();
-                const trackingToken = pendingOnlineSubmission.trackingToken;
-                pendingOnlineSubmission = null;
-                try {
-                    sessionStorage.removeItem('gabryelle-online-order-pending');
-                } catch (error) {
-                    console.error('Não foi possível limpar o envio pendente da sessão:', error);
-                }
-                cart = [];
-                updateCartUI();
-                setOnlineOrderStatus('Pedido recebido pela pizzaria. Aguardando confirmação.');
-                saveOnlineOrderTracking(order.id, trackingToken);
-            } catch (error) {
-                console.error('Falha ao enviar pedido online:', error);
-                setOnlineOrderStatus(`${error.message} Toque em “Tentar envio novamente” para repetir com segurança, sem duplicar o pedido.`, 'error');
-                buttonLabel.textContent = 'Tentar envio novamente';
-            } finally {
-                button.disabled = false;
-                if (!pendingOnlineSubmission) buttonLabel.textContent = 'Enviar pedido para a pizzaria';
-            }
+            whatsappWindow.opener = null;
+            setOnlineOrderStatus('Pedido preparado no WhatsApp. Confira os dados e envie a mensagem para confirmar; a taxa de entrega será informada pelo atendimento.', 'success');
         }
 
         // CHECK DAY OF WEEK (Wednesday = 3, Thursday = 4)
@@ -1307,9 +1190,6 @@
 
             const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
             const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
-            const fee = deliveryType === 'delivery' ? 5.00 : 0.00;
-            const total = subtotal + fee;
-
             // Badge count
             if (totalItems > 0) {
                 cartBadge.innerText = totalItems;
@@ -1351,8 +1231,8 @@
             }
 
             cartSubtotal.innerText = `R$ ${subtotal.toFixed(2)}`;
-            cartDeliveryFee.innerText = deliveryType === 'delivery' ? `R$ ${fee.toFixed(2)}` : 'Grátis';
-            cartTotal.innerText = `R$ ${total.toFixed(2)}`;
+            cartDeliveryFee.innerText = deliveryType === 'delivery' ? 'Informada no WhatsApp' : 'Não se aplica';
+            cartTotal.innerText = `R$ ${subtotal.toFixed(2)}`;
         }
 
         function setDeliveryType(type) {
